@@ -1,7 +1,7 @@
 module "frontend" {
   source = "./modules/frontend"
 
-  bucket_name = "aws-simulados-150426"
+  bucket_name = "aws-simulados-v2-150426"
   environment = "prod"
 }
 
@@ -10,19 +10,18 @@ module "oidc_github" {
 
   github_repo                = "marques-matheus*/kumo*"
   role_name                  = "github-actions-simulados-role"
-  create_oidc_provider       = false
-  existing_oidc_provider_arn = "arn:aws:iam::641820721432:oidc-provider/token.actions.githubusercontent.com"
+  create_oidc_provider       = true
 }
 
 module "cognito_simulados" {
   source = "./modules/cognito"
 
   user_pool_name = "simulados-aws-mentoria"
-  domain_prefix  = "auth-simulados-xyz987"
+  domain_prefix  = "auth-simulados-v2-xyz987"
 
   callback_urls = [
     "http://localhost:5173/",
-    "https://d1nv8jnyifu0hy.cloudfront.net/"
+    "https://d3vik2bcu79584.cloudfront.net/"
   ]
 
   pre_token_lambda_arn = module.lambda_get_questoes.lambda_cognito_pre_token_arn
@@ -64,6 +63,7 @@ module "api_gateway" {
 
   lambda_get_simulado_detalhes_invoke_arn    = module.lambda_get_questoes.lambda_get_simulado_detalhes_invoke_arn
   lambda_get_simulado_detalhes_function_name = module.lambda_get_questoes.lambda_get_simulado_detalhes_function_name
+  frontend_url                               = "https://${module.frontend.cloudfront_domain_name}"
 }
 
 # Outputs

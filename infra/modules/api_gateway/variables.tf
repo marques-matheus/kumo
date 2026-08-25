@@ -72,3 +72,8 @@ variable "lambda_gerenciar_turmas_function_name" {
   type        = string
   description = "Nome da função Lambda GerenciarTurmas"
 }
+
+variable "frontend_url" {
+  type        = string
+  description = "URL do frontend (CloudFront) para o CORS"
+}

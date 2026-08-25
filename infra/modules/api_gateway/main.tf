@@ -6,7 +6,7 @@ resource "aws_apigatewayv2_api" "http_api" {
   # CORS: permite o frontend (CloudFront + localhost) chamar a API com o header Authorization
   cors_configuration {
     allow_origins = [
-      "https://d1nv8jnyifu0hy.cloudfront.net",
+      var.frontend_url,
       "http://localhost:5173"
     ]
     allow_methods = ["GET", "POST", "OPTIONS", "DELETE", "PUT"]
